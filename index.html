@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quackers — Official Links</title>
+  <meta name="description" content="Official links for Quackers — a chaotic rubber duck rescue party game. Listen to Quackify FM on SoundCloud and follow for Steam, App Store, and Google Play updates." />
+
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['Fredoka', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0b1024',
+              900: '#0e152e',
+              850: '#121b3d',
+              800: '#131c3d',
+              700: '#1a264f',
+            },
+            duck: {
+              yellow: '#fde01a',
+              gold: '#d99b16',
+              amber: '#7a5200',
+              beak: '#ff7a00',
+              pool: '#1e88e5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Global crisp font rendering */
+    html, body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      background-color: #0b1024;
+      color: #ffffff;
+    }
+
+    /* Crisp rubber-duck yellow title with solid pixel-locked shadow (no filter/transform blur) */
+    .quackers-title {
+      font-family: 'Fredoka', system-ui, sans-serif;
+      font-weight: 700;
+      color: #fde01a;
+      text-shadow:
+        0 2px 0 #7a5200,
+        0 4px 0 #080d1f,
+        0 10px 24px rgba(0, 0, 0, 0.6);
+      letter-spacing: 0.05em;
+    }
+
+    /* Gentle duck bobbing isolated strictly inside the SVG emblem */
+    @keyframes duckBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(-1.5deg); }
+    }
+    .duck-bob {
+      animation: duckBob 3s ease-in-out infinite;
+      transform-origin: 100px 115px;
+    }
+
+    /* Subtle water wave drift isolated strictly inside the SVG emblem */
+    @keyframes waveShift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-5px); }
+    }
+    .water-wave {
+      animation: waveShift 3.6s ease-in-out infinite;
+    }
+
+    /* Alternating fairground bulb twinkle on SVG circles only */
+    @keyframes bulbTwinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.42; }
+    }
+    .bulb-even { animation: bulbTwinkle 2.2s ease-in-out infinite; }
+    .bulb-odd { animation: bulbTwinkle 2.2s ease-in-out infinite 1.1s; }
+
+    /* Uniform card styling with crisp hover border & shadow (zero transform scaling/translation) */
+    .fairground-card {
+      background-color: #131c3d;
+      border: 1.5px solid rgba(253, 224, 26, 0.22);
+      border-radius: 18px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .fairground-card:hover {
+      background-color: #17224a;
+      border-color: #fde01a;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(253, 224, 26, 0.25);
+    }
+
+    /* Social pill buttons with crisp border transitions (zero transform shifts) */
+    .social-pill {
+      background-color: #131c3d;
+      border: 1.5px solid rgba(253, 224, 26, 0.22);
+      border-radius: 16px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .social-pill:hover {
+      background-color: #17224a;
+      border-color: #fde01a;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-navy-950 text-white selection:bg-duck-yellow selection:text-navy-950 relative overflow-x-hidden flex flex-col justify-between">
+
+  <!-- Ambient Deep Navy Fairground Backdrop & Subtle Bokeh Sparkles -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(30,136,229,0.2),rgba(18,27,61,0.55)_42%,rgba(14,21,46,0.96)_74%,#0b1024_100%)]"></div>
+
+    <!-- Static Subtle Bokeh Sparkles (no transform animation) -->
+    <div class="absolute top-24 left-[14%] w-2 h-2 rounded-full bg-duck-yellow/35"></div>
+    <div class="absolute top-40 right-[16%] w-2.5 h-2.5 rounded-full bg-duck-gold/30"></div>
+    <div class="absolute top-64 left-[20%] w-1.5 h-1.5 rounded-full bg-duck-yellow/30"></div>
+    <div class="absolute bottom-36 right-[18%] w-2 h-2 rounded-full bg-duck-pool/35"></div>
+    <div class="absolute bottom-52 left-[15%] w-2 h-2 rounded-full bg-duck-yellow/25"></div>
+
+    <!-- Top Fairground Festoon String Lights -->
+    <svg class="w-full h-28 opacity-90" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M-20,8 Q250,92 520,12" fill="none" stroke="#1a264f" stroke-width="3.5" />
+      <path d="M1220,8 Q950,92 680,12" fill="none" stroke="#1a264f" stroke-width="3.5" />
+      <!-- Left string bulbs -->
+      <circle cx="55" cy="34" r="5.5" fill="#fde01a" class="bulb-even" />
+      <circle cx="145" cy="50" r="5.5" fill="#d99b16" class="bulb-odd" />
+      <circle cx="240" cy="54" r="5.5" fill="#fde01a" class="bulb-even" />
+      <circle cx="335" cy="46" r="5.5" fill="#d99b16" class="bulb-odd" />
+      <circle cx="430" cy="31" r="5.5" fill="#fde01a" class="bulb-even" />
+      <!-- Right string bulbs -->
+      <circle cx="1145" cy="34" r="5.5" fill="#fde01a" class="bulb-odd" />
+      <circle cx="1055" cy="50" r="5.5" fill="#d99b16" class="bulb-even" />
+      <circle cx="960" cy="54" r="5.5" fill="#fde01a" class="bulb-odd" />
+      <circle cx="865" cy="46" r="5.5" fill="#d99b16" class="bulb-even" />
+      <circle cx="770" cy="31" r="5.5" fill="#fde01a" class="bulb-odd" />
+    </svg>
+  </div>
+
+  <!-- Main Centered Content Container -->
+  <main class="relative z-10 w-full max-w-xl mx-auto px-4 sm:px-6 pt-10 pb-20 flex-1 flex flex-col items-center">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <header class="flex flex-col items-center text-center mb-8 sm:mb-9">
+      <!-- Centerpiece 150x150 Custom Hook-A-Duck Fairground Emblem -->
+      <div class="relative w-[150px] h-[150px] mb-4">
+        <svg viewBox="0 0 200 200" width="150" height="150" class="w-full h-full overflow-visible" role="img" aria-label="Quackers Hook-a-Duck Fairground Emblem">
+          <defs>
+            <clipPath id="emblemClip">
+              <circle cx="100" cy="100" r="76" />
+            </clipPath>
+            <radialGradient id="navyInner" cx="50%" cy="40%" r="58%">
+              <stop offset="0%" stop-color="#1a264f" />
+              <stop offset="100%" stop-color="#121b3d" />
+            </radialGradient>
+            <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f6be28" />
+              <stop offset="50%" stop-color="#d99b16" />
+              <stop offset="100%" stop-color="#a87008" />
+            </linearGradient>
+            <linearGradient id="silverHook" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="50%" stop-color="#cbd5e1" />
+              <stop offset="100%" stop-color="#64748b" />
+            </linearGradient>
+          </defs>
+
+          <!-- Outer Fairground Golden Ring -->
+          <circle cx="100" cy="100" r="93" fill="url(#goldRim)" stroke="#754900" stroke-width="3" />
+          <circle cx="100" cy="100" r="77" fill="url(#navyInner)" stroke="#754900" stroke-width="3" />
+
+          <!-- 16 Alternating Lit/Unlit Fairground Rim Bulbs -->
+          <g>
+            <circle cx="100" cy="15" r="4.4" fill="#fff9cc" class="bulb-even" />
+            <circle cx="132.5" cy="21.5" r="4.4" fill="#a87008" class="bulb-odd" />
+            <circle cx="160.1" cy="39.9" r="4.4" fill="#fff9cc" class="bulb-even" />
+            <circle cx="178.5" cy="67.5" r="4.4" fill="#a87008" class="bulb-odd" />
+            <circle cx="185" cy="100" r="4.4" fill="#fff9cc" class="bulb-even" />
+            <circle cx="178.5" cy="132.5" r="4.4" fill="#a87008" class="bulb-odd" />
+            <circle cx="160.1" cy="160.1" r="4.4" fill="#fff9cc" class="bulb-even" />
+            <circle cx="132.5" cy="178.5" r="4.4" fill="#a87008" class="bulb-odd" />
+            <circle cx="100" cy="185" r="4.4" fill="#fff9cc" class="bulb-even" />
+            <circle cx="67.5" cy="178.5" r="4.4" fill="#a87008" class="bulb-odd" />
+            <circle cx="39.9" cy="160.1" r="4.4" fill="#fff9cc" class="bulb-even" />
+            <circle cx="21.5" cy="132.5" r="4.4" fill="#a87008" class="bulb-odd" />
+            <circle cx="15" cy="100" r="4.4" fill="#fff9cc" class="bulb-even" />
+            <circle cx="21.5" cy="67.5" r="4.4" fill="#a87008" class="bulb-odd" />
+            <circle cx="39.9" cy="39.9" r="4.4" fill="#fff9cc" class="bulb-even" />
+            <circle cx="67.5" cy="21.5" r="4.4" fill="#a87008" class="bulb-odd" />
+          </g>
+
+          <!-- Clipped Interior: Spotlight, Bobbing Rubber Duck & Animated Pool Water -->
+          <g clip-path="url(#emblemClip)">
+            <circle cx="100" cy="84" r="54" fill="#1a264f" opacity="0.7" />
+
+            <!-- Floating Glossy Rubber Duck -->
+            <g class="duck-bob">
+              <!-- Brass Hook Ring on Head -->
+              <circle cx="118" cy="65" r="7.5" fill="none" stroke="#b57b0a" stroke-width="4.2" />
+              <circle cx="118" cy="65" r="7.5" fill="none" stroke="#fde01a" stroke-width="1.6" />
+
+              <!-- Bright Orange Beak -->
+              <polygon points="142,88 165,93 143,103" fill="#ff7a00" stroke="#b34700" stroke-width="1.6" stroke-linejoin="round" />
+
+              <!-- Plump Rubber Duck Body -->
+              <path d="M51,114 C47,104 44,98 43,94 C51,98 59,99 72,97 C86,94 97,96 104,98 C100,92 98,85 101,78 C105,69 116,66 127,69 C138,72 145,82 143,94 C142,100 138,104 134,107 C142,113 145,123 141,133 C136,144 120,150 97,150 C71,150 53,139 50,124 C49,120 50,117 51,114 Z"
+                    fill="#fde01a" stroke="#c79600" stroke-width="2" stroke-linejoin="round" />
+
+              <!-- Wing Shading -->
+              <ellipse cx="94" cy="123" rx="22" ry="12" transform="rotate(-12 94 123)" fill="#d99b16" />
+              <!-- Glossy Specular Highlight -->
+              <ellipse cx="86" cy="107" rx="16" ry="5.5" transform="rotate(-14 86 107)" fill="#fff9b0" opacity="0.8" />
+
+              <!-- Eye -->
+              <circle cx="128" cy="83" r="5" fill="#080d1f" />
+              <circle cx="129.8" cy="81.3" r="1.8" fill="#ffffff" />
+            </g>
+
+            <!-- Animated Pool Blue Water Wave with White Foam Highlight -->
+            <g class="water-wave">
+              <path d="M10,145 Q34,138 58,145 T106,145 T154,145 T202,145 L202,188 L10,188 Z"
+                    fill="#1e88e5" stroke="#e0f2fe" stroke-width="2.6" />
+            </g>
+          </g>
+
+          <!-- Candy-Striped Hook Pole & Metallic Silver J-Hook (Overlapping Top-Right Rim) -->
+          <g>
+            <!-- Red & White Striped Pole -->
+            <g transform="rotate(-8 158 18)">
+              <rect x="122" y="12" width="76" height="12" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="1.6" />
+              <rect x="129" y="12.8" width="9" height="10.4" fill="#dc2626" />
+              <rect x="147" y="12.8" width="9" height="10.4" fill="#dc2626" />
+              <rect x="165" y="12.8" width="9" height="10.4" fill="#dc2626" />
+              <rect x="183" y="12.8" width="9" height="10.4" fill="#dc2626" />
+              <!-- Ferrule Eyelet -->
+              <circle cx="124" cy="18" r="5.5" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5" />
+            </g>
+
+            <!-- Metallic Silver J-Hook Hooked Through Brass Ring -->
+            <path d="M124,22 L124,52 C124,62 110,62 110,52 L110,43"
+                  fill="none" stroke="#1e293b" stroke-width="7.5" stroke-linecap="round" />
+            <path d="M124,22 L124,52 C124,62 110,62 110,52 L110,43"
+                  fill="none" stroke="url(#silverHook)" stroke-width="4.5" stroke-linecap="round" />
+            <!-- Hook Barb Tip -->
+            <polygon points="110,37 104,46 115,45" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Bold Yellow Fairground Title -->
+      <h1 class="quackers-title text-4xl sm:text-5xl uppercase">
+        QUACKERS
+      </h1>
+
+      <!-- Updated Crisp Subtitle -->
+      <p class="mt-2.5 max-w-md text-sm sm:text-base text-[#cbd5e1] font-semibold leading-relaxed">
+        A chaotic rubber duck rescue party game
+      </p>
+    </header>
+
+    <!-- ==================== 2x2 FEATURED GRID ==================== -->
+    <section aria-label="Soundtrack and Store Links" class="w-full grid grid-cols-1 min-[380px]:grid-cols-2 gap-3.5 sm:gap-4 mb-8">
+
+      <!-- BOX 1: Quackify FM — SoundCloud Playlist (Uniform Navy Card, Static Icon, Centered) -->
+      <a id="card-soundcloud"
+         href="https://on.soundcloud.com/0np4I7u1pjUZS0qrg7"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="fairground-card group relative flex flex-col items-center justify-center text-center min-h-[154px] p-4 sm:p-5 shadow-lg focus:outline-none focus:ring-2 focus:ring-duck-yellow">
+
+        <div class="w-11 h-11 rounded-xl bg-duck-yellow flex items-center justify-center shadow-md mb-2.5 shrink-0">
+          <!-- Official SoundCloud Cloud Logo SVG -->
+          <svg class="w-6 h-6 text-navy-950" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.56 8.87V17h8.76c1.85 0 3.35-1.5 3.35-3.35 0-1.72-1.3-3.13-2.97-3.32-.41-2.54-2.61-4.48-5.26-4.48-1.64 0-3.1.74-4.08 1.91.13.35.2.72.2 1.11zm-2.14.95v7.18h1.18V9.26c-.42.12-.81.31-1.18.56zm-2.14 1.65v5.53h1.18v-5.94c-.43.09-.82.23-1.18.41zm-2.14.55v4.98h1.18v-5.05c-.4-.02-.8.01-1.18.07zM3 13.38V17h1.18v-4.63C3.48 12.63 3 13.01 3 13.38zm-2 1.44v1.77c0 .23.18.41.41.41h.63v-2.59h-.63c-.23 0-.41.18-.41.41z"/>
+          </svg>
+        </div>
+
+        <h2 class="font-display text-lg sm:text-xl font-bold text-white group-hover:text-duck-yellow transition-colors">
+          Quackify FM
+        </h2>
+
+        <p class="mt-1 text-xs sm:text-sm text-[#cbd5e1] font-medium">
+          Official Soundtrack
+        </p>
+      </a>
+
+      <!-- BOX 2: Steam -->
+      <button id="card-steam"
+              type="button"
+              data-platform="Steam"
+              class="store-card fairground-card group relative flex flex-col items-center justify-center text-center min-h-[154px] p-4 sm:p-5 shadow-lg focus:outline-none focus:ring-2 focus:ring-duck-yellow">
+
+        <div class="w-11 h-11 rounded-xl bg-[#171a21] border border-slate-700/80 flex items-center justify-center shadow-md mb-2.5 shrink-0">
+          <!-- Official Steam Logo SVG -->
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/>
+          </svg>
+        </div>
+
+        <h2 class="font-display text-lg sm:text-xl font-bold text-white group-hover:text-duck-yellow transition-colors">
+          Steam
+        </h2>
+
+        <span class="store-badge mt-2 inline-flex items-center rounded-full bg-duck-yellow/15 border border-duck-gold/75 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-duck-yellow">
+          COMING SOON
+        </span>
+      </button>
+
+      <!-- BOX 3: App Store -->
+      <button id="card-appstore"
+              type="button"
+              data-platform="App Store"
+              class="store-card fairground-card group relative flex flex-col items-center justify-center text-center min-h-[154px] p-4 sm:p-5 shadow-lg focus:outline-none focus:ring-2 focus:ring-duck-yellow">
+
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0ea5e9] to-[#2563eb] flex items-center justify-center shadow-md mb-2.5 shrink-0">
+          <!-- Official Apple Logo SVG -->
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+          </svg>
+        </div>
+
+        <h2 class="font-display text-lg sm:text-xl font-bold text-white group-hover:text-duck-yellow transition-colors">
+          App Store
+        </h2>
+
+        <span class="store-badge mt-2 inline-flex items-center rounded-full bg-duck-yellow/15 border border-duck-gold/75 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-duck-yellow">
+          COMING SOON
+        </span>
+      </button>
+
+      <!-- BOX 4: Google Play -->
+      <button id="card-googleplay"
+              type="button"
+              data-platform="Google Play"
+              class="store-card fairground-card group relative flex flex-col items-center justify-center text-center min-h-[154px] p-4 sm:p-5 shadow-lg focus:outline-none focus:ring-2 focus:ring-duck-yellow">
+
+        <div class="w-11 h-11 rounded-xl bg-navy-900 border border-slate-700/80 flex items-center justify-center shadow-md mb-2.5 shrink-0">
+          <!-- Official Google Play Multi-Color Triangle SVG -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#38bdf8" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
+            <path fill="#facc15" d="M16 15.5l-3.1-3.1v-.2L16 9.1l.1.1 3.6 2.1c1 .6 1 1.5 0 2.1l-3.6 2-.1.1z"/>
+            <path fill="#f43f5e" d="M16.1 15.4L12.9 12.2 3.6 21.5c.3.4.9.4 1.6 0l10.9-6.1z"/>
+            <path fill="#4ade80" d="M16.1 9L5.2 2.9c-.7-.4-1.3-.4-1.6 0l9.3 9.3L16.1 9z"/>
+          </svg>
+        </div>
+
+        <h2 class="font-display text-lg sm:text-xl font-bold text-white group-hover:text-duck-yellow transition-colors">
+          Google Play
+        </h2>
+
+        <span class="store-badge mt-2 inline-flex items-center rounded-full bg-duck-yellow/15 border border-duck-gold/75 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-duck-yellow">
+          COMING SOON
+        </span>
+      </button>
+
+    </section>
+
+    <!-- ==================== SOCIALS ROW (Platform Names Only) ==================== -->
+    <section aria-label="Official Social Channels" class="w-full">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-duck-gold/50 to-duck-gold/25"></div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-navy-800 border border-duck-gold/35">
+          <svg class="w-4 h-4 text-duck-yellow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.5 10.2c-.8-.2-1.5-.3-2.1-.3.3-.6.5-1.3.4-2.1-.2-1.8-1.7-3.2-3.5-3.3-2-.1-3.7 1.4-3.8 3.4 0 .6.1 1.2.4 1.7-1.7-.2-3.4.1-4.8.7-.9.4-1.7.2-2.4-.3-.3-.2-.7 0-.7.4 0 1.3.5 2.5 1.3 3.4-.3.8-.4 1.7-.2 2.6.5 2.4 2.9 4.1 5.8 4.1h4.2c3.2 0 5.7-2.2 5.7-5 0-1.6-.8-3-2.1-3.9l2.4-.7c.4-.1.4-.6 0-.7l-.6-.1z"/>
+          </svg>
+          <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-duck-yellow">
+            Socials
+          </span>
+        </div>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent via-duck-gold/50 to-duck-gold/25"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- YouTube -->
+        <a id="link-youtube"
+           href="https://youtube.com/@thequackers_game?si=uFVLOsFoU0rGRp3y"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="social-pill group flex items-center justify-center gap-3 px-4 py-3.5 shadow-md focus:outline-none focus:ring-2 focus:ring-duck-yellow">
+          <span class="w-9 h-9 rounded-xl bg-[#ff0000] flex items-center justify-center text-white shrink-0 shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </span>
+          <span class="font-display text-base font-bold text-white group-hover:text-duck-yellow transition-colors">
+            YouTube
+          </span>
+        </a>
+
+        <!-- TikTok -->
+        <a id="link-tiktok"
+           href="https://www.tiktok.com/@quackers_game?is_from_webapp=1&sender_device=pc"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="social-pill group flex items-center justify-center gap-3 px-4 py-3.5 shadow-md focus:outline-none focus:ring-2 focus:ring-duck-yellow">
+          <span class="w-9 h-9 rounded-xl bg-black border border-slate-700 flex items-center justify-center text-white shrink-0 shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+          </span>
+          <span class="font-display text-base font-bold text-white group-hover:text-duck-yellow transition-colors">
+            TikTok
+          </span>
+        </a>
+
+        <!-- Instagram -->
+        <a id="link-instagram"
+           href="https://www.tiktok.com/@quackers_game?is_from_webapp=1&sender_device=pc"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="social-pill group flex items-center justify-center gap-3 px-4 py-3.5 shadow-md focus:outline-none focus:ring-2 focus:ring-duck-yellow">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] flex items-center justify-center text-white shrink-0 shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </span>
+          <span class="font-display text-base font-bold text-white group-hover:text-duck-yellow transition-colors">
+            Instagram
+          </span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MINIMAL FOOTER ==================== -->
+  <footer class="relative z-10 w-full py-5 text-center text-xs text-slate-400">
+    &copy; 2026 Quackers &nbsp;&middot;&nbsp; <a href="https://quackersgame.github.io/Quackers/privacy.html" class="underline hover:text-duck-yellow">Privacy Policy</a>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-banner"
+       role="status"
+       aria-live="polite"
+       class="pointer-events-none fixed bottom-5 inset-x-0 mx-auto z-50 w-[92%] max-w-sm rounded-2xl bg-navy-800 border-2 border-duck-yellow px-4 py-3 shadow-2xl opacity-0 transition-opacity duration-300">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-xl bg-duck-yellow flex items-center justify-center text-navy-950 font-extrabold text-sm shrink-0">
+        !
+      </div>
+      <div>
+        <p id="toast-title" class="font-display text-sm font-bold text-duck-yellow">Coming Soon</p>
+        <p id="toast-body" class="text-xs text-slate-200">Coming soon! Follow on socials for launch alerts</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CENTRALIZED LINKS CONFIG & SCRIPT ==================== -->
+  <script id="quackers-links-config">
+    const LINKS_CONFIG = {
+      soundcloud: 'https://on.soundcloud.com/0np4I7u1pjUZS0qrg7',
+      steam: { url: '#', comingSoon: true },
+      appStore: { url: '#', comingSoon: true },
+      googlePlay: { url: '#', comingSoon: true },
+      youtube: 'https://youtube.com/@thequackers_game?si=uFVLOsFoU0rGRp3y',
+      tiktok: 'https://www.tiktok.com/@quackers_game?is_from_webapp=1&sender_device=pc',
+      instagram: 'https://www.tiktok.com/@quackers_game?is_from_webapp=1&sender_device=pc'
+    };
+  </script>
+
+  <script>
+    (function () {
+      const toastBanner = document.getElementById('toast-banner');
+      const toastTitle = document.getElementById('toast-title');
+      const toastBody = document.getElementById('toast-body');
+      let toastTimer = null;
+
+      function showToast(title, body) {
+        toastTitle.textContent = title;
+        toastBody.textContent = body;
+        toastBanner.classList.remove('opacity-0');
+        toastBanner.classList.add('opacity-100');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('opacity-100');
+          toastBanner.classList.add('opacity-0');
+        }, 3600);
+      }
+
+      function applyLinks(cfg) {
+        const sc = document.getElementById('card-soundcloud');
+        const yt = document.getElementById('link-youtube');
+        const tt = document.getElementById('link-tiktok');
+        const ig = document.getElementById('link-instagram');
+
+        if (sc && cfg.soundcloud) sc.href = cfg.soundcloud;
+        if (yt && cfg.youtube) yt.href = cfg.youtube;
+        if (tt && cfg.tiktok) tt.href = cfg.tiktok;
+        if (ig && cfg.instagram) ig.href = cfg.instagram;
+
+        const stores = [
+          { id: 'card-steam', data: cfg.steam },
+          { id: 'card-appstore', data: cfg.appStore },
+          { id: 'card-googleplay', data: cfg.googlePlay }
+        ];
+
+        stores.forEach(({ id, data }) => {
+          const btn = document.getElementById(id);
+          if (!btn || !data) return;
+          const badge = btn.querySelector('.store-badge');
+          const url = typeof data === 'string' ? data : data.url;
+          const soon = typeof data === 'string' ? !data || data === '#' : Boolean(data.comingSoon);
+
+          if (!soon && url && url.trim() !== '' && url.trim() !== '#') {
+            badge.textContent = 'OUT NOW';
+            badge.classList.remove('bg-duck-yellow/15', 'border-duck-gold/75', 'text-duck-yellow');
+            badge.classList.add('bg-emerald-500/20', 'border-emerald-400', 'text-emerald-300');
+            btn.dataset.liveUrl = url.trim();
+          } else {
+            badge.textContent = 'COMING SOON';
+            badge.classList.add('bg-duck-yellow/15', 'border-duck-gold/75', 'text-duck-yellow');
+            badge.classList.remove('bg-emerald-500/20', 'border-emerald-400', 'text-emerald-300');
+            delete btn.dataset.liveUrl;
+          }
+        });
+      }
+
+      document.querySelectorAll('.store-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const liveUrl = card.dataset.liveUrl;
+          const platform = card.dataset.platform || 'Store';
+          if (liveUrl) {
+            window.open(liveUrl, '_blank', 'noopener,noreferrer');
+          } else {
+            showToast(platform, 'Coming soon! Follow on socials for launch alerts');
+          }
+        });
+      });
+
+      applyLinks(LINKS_CONFIG);
+    })();
+  </script>
+</body>
+</html>

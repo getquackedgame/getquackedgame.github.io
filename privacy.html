@@ -59,7 +59,7 @@ code { font-size: 0.9em; overflow-wrap: anywhere; }
 <li><strong>Network addresses.</strong> We have no game servers. The host's game and the other players' games connect straight to each other, so the devices in a session can see each other's network (IP) address. The 16-character join code contains the host's address, which is how a friend's game finds it. Only give a code to people you trust.</li>
 <li><strong>How it travels.</strong> What the games send each other, voices included, is not encrypted, which is normal for games that connect straight to each other. Do not say anything private in voice chat.</li>
 <li><strong>What the other players get:</strong> your player name, what your character looks like and what you do in the game, for as long as you play together. The host's game also sends the name of its save.</li>
-<li><strong>Getting your place back.</strong> Each time the game starts, it makes up a random key. When you join a game, the key goes to the host's game only, so that it knows it is you if you drop out and come back. It is never saved, says nothing about you, and is gone when you close the game.</li>
+<li><strong>Getting your place back.</strong> Each time the game starts, it makes up a random key. When you join a game, the key goes to the host's game only, so that it knows it is you if you drop out and come back. If the host blocks you, it is also used to keep you out until that lobby closes. It is never saved, says nothing about you, and is gone when you close the game.</li>
 <li><strong>Connection log.</strong> The game keeps a small log of how well the connection is working, such as drops and delays. It holds no names, join codes or network addresses, and it goes nowhere unless you press Copy connection log and send it to somebody yourself.</li>
 <li><strong>Your router.</strong> When you host, the game asks your own router to let your friends in, and asks it for your home's internet address.</li>
 <li><strong>Address look-up.</strong> If the router does not answer, the game asks a public service what your internet address is, to put it in the join code. It asks api.ipify.org first, then checkip.amazonaws.com, then ipv4.icanhazip.com, and stops at the first answer. Like any website you visit, the service sees your internet address. The game sends it nothing else about you.</li>
@@ -92,7 +92,7 @@ code { font-size: 0.9em; overflow-wrap: anywhere; }
 <h3>iPhone and iPad only</h3>
 <ul>
 <li>This version is published on the App Store by VIEWMYMOTOR LTD.</li>
-<li><strong>Local Network.</strong> The first time you play online, your iPhone or iPad asks if the game can find devices on your local network. It is only used to find and join games on the same Wi-Fi. If you say no, those games may not be found or joined.</li>
+<li><strong>Local Network.</strong> The first time you play online, your iPhone or iPad asks if the game can find devices on your local network. It is used to find and join games on the same Wi-Fi and, when you host, to ask your router to let your friends in. If you say no, online play may not work.</li>
 <li><strong>Microphone.</strong> It asks before voice chat can use the microphone.</li>
 <li>You can change either choice at any time in your device's Settings, under Privacy &amp; Security.</li>
 <li>If you use iCloud Backup, your saves may be part of your own backup. We cannot see it.</li>
@@ -104,7 +104,7 @@ code { font-size: 0.9em; overflow-wrap: anywhere; }
 <li>This version is published on Google Play by VIEWMYMOTOR LTD.</li>
 <li><strong>Microphone.</strong> Your phone or tablet asks before voice chat can use the microphone. You can change this at any time in your device's Settings, under the game's permissions.</li>
 <li><strong>Internet and Wi-Fi.</strong> The game uses these to play online and to find games on the same Wi-Fi. Android does not ask you about them.</li>
-<li>If you use Google's backup, your saves may be part of your own backup. We cannot see it.</li>
+<li><strong>Backups.</strong> The game's files are not included in Google's backup. To move your saves to another device, use Save Transfer in the game.</li>
 </ul>
 <h3>Windows PC and Steam only</h3>
 <ul>

@@ -98,6 +98,14 @@
       border-radius: 18px;
       transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
+    .store-btn {
+      width: 100%; padding: 7px 4px; border-radius: 999px; font-size: clamp(10.5px, 2.85vw, 12.5px); line-height: 1.2; font-weight: 700; white-space: nowrap;
+      color: #fde01a; background: rgba(253, 224, 26, 0.13); border: 1px solid rgba(253, 200, 26, 0.7); cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .store-btn:hover { background: rgba(253, 224, 26, 0.25); }
+    .store-btn:focus-visible { outline: 2px solid #fde01a; outline-offset: 2px; }
+    .store-btn.live { color: #0b1230; background: #fde01a; border-color: #fde01a; }
     .fairground-card:hover {
       background-color: #17224a;
       border-color: #fde01a;
@@ -301,10 +309,7 @@
       </a>
 
       <!-- BOX 2: Steam -->
-      <button id="card-steam"
-              type="button"
-              data-platform="Steam"
-              class="store-card fairground-card group relative flex flex-col items-center justify-center text-center min-h-[154px] p-4 sm:p-5 shadow-lg focus:outline-none focus:ring-2 focus:ring-duck-yellow">
+      <div id="card-steam" class="fairground-card group relative flex flex-col items-center justify-center text-center min-h-[154px] px-3 py-4 sm:p-5 shadow-lg">
 
         <div class="w-11 h-11 rounded-xl bg-[#171a21] border border-slate-700/80 flex items-center justify-center shadow-md mb-2.5 shrink-0">
           <!-- Official Steam Logo SVG -->
@@ -317,16 +322,14 @@
           Steam
         </h2>
 
-        <span class="store-badge mt-2 inline-flex items-center rounded-full bg-duck-yellow/15 border border-duck-gold/75 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-duck-yellow">
-          COMING SOON
-        </span>
-      </button>
+        <div class="w-full mt-2.5 flex flex-col gap-2">
+          <button type="button" class="store-btn" data-platform="Steam" data-kind="full">Full game coming soon</button>
+          <button type="button" class="store-btn" data-platform="Steam" data-kind="demo">Free demo coming soon</button>
+        </div>
+      </div>
 
       <!-- BOX 3: App Store -->
-      <button id="card-appstore"
-              type="button"
-              data-platform="App Store"
-              class="store-card fairground-card group relative flex flex-col items-center justify-center text-center min-h-[154px] p-4 sm:p-5 shadow-lg focus:outline-none focus:ring-2 focus:ring-duck-yellow">
+      <div id="card-appstore" class="fairground-card group relative flex flex-col items-center justify-center text-center min-h-[154px] px-3 py-4 sm:p-5 shadow-lg">
 
         <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0ea5e9] to-[#2563eb] flex items-center justify-center shadow-md mb-2.5 shrink-0">
           <!-- Official Apple Logo SVG -->
@@ -339,16 +342,13 @@
           App Store
         </h2>
 
-        <span class="store-badge mt-2 inline-flex items-center rounded-full bg-duck-yellow/15 border border-duck-gold/75 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-duck-yellow">
-          COMING SOON
-        </span>
-      </button>
+        <div class="w-full mt-2.5 flex flex-col gap-2">
+          <button type="button" class="store-btn" data-platform="App Store" data-kind="full">Full game coming soon</button>
+        </div>
+      </div>
 
       <!-- BOX 4: Google Play -->
-      <button id="card-googleplay"
-              type="button"
-              data-platform="Google Play"
-              class="store-card fairground-card group relative flex flex-col items-center justify-center text-center min-h-[154px] p-4 sm:p-5 shadow-lg focus:outline-none focus:ring-2 focus:ring-duck-yellow">
+      <div id="card-googleplay" class="fairground-card group relative flex flex-col items-center justify-center text-center min-h-[154px] px-3 py-4 sm:p-5 shadow-lg">
 
         <div class="w-11 h-11 rounded-xl bg-navy-900 border border-slate-700/80 flex items-center justify-center shadow-md mb-2.5 shrink-0">
           <!-- Official Google Play Multi-Color Triangle SVG -->
@@ -364,10 +364,11 @@
           Google Play
         </h2>
 
-        <span class="store-badge mt-2 inline-flex items-center rounded-full bg-duck-yellow/15 border border-duck-gold/75 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-duck-yellow">
-          COMING SOON
-        </span>
-      </button>
+        <div class="w-full mt-2.5 flex flex-col gap-2">
+          <button type="button" class="store-btn" data-platform="Google Play" data-kind="full">Full game coming soon</button>
+          <button type="button" class="store-btn" data-platform="Google Play" data-kind="demo">Free demo coming soon</button>
+        </div>
+      </div>
 
     </section>
 
@@ -464,9 +465,10 @@
   <script id="getquacked-links-config">
     const LINKS_CONFIG = {
       soundcloud: 'https://on.soundcloud.com/EDJsO6zGBcS081YLgA',
-      steam: { url: '#', comingSoon: true },
-      appStore: { url: '#', comingSoon: true },
-      googlePlay: { url: '#', comingSoon: true },
+      // Paste a link between the quotes when it is live. Empty means "coming soon".
+      steam:      { full: '', demo: '' },
+      appStore:   { full: '' },
+      googlePlay: { full: '', demo: '' },
       youtube: 'https://www.youtube.com/@getquackedgame',
       tiktok: 'https://www.tiktok.com/@getquackedgame',
       instagram: 'https://www.instagram.com/getquackedgame/'
@@ -504,44 +506,21 @@
         if (tt && cfg.tiktok) tt.href = cfg.tiktok;
         if (ig && cfg.instagram) ig.href = cfg.instagram;
 
-        const stores = [
-          { id: 'card-steam', data: cfg.steam },
-          { id: 'card-appstore', data: cfg.appStore },
-          { id: 'card-googleplay', data: cfg.googlePlay }
-        ];
-
-        stores.forEach(({ id, data }) => {
-          const btn = document.getElementById(id);
-          if (!btn || !data) return;
-          const badge = btn.querySelector('.store-badge');
-          const url = typeof data === 'string' ? data : data.url;
-          const soon = typeof data === 'string' ? !data || data === '#' : Boolean(data.comingSoon);
-
-          if (!soon && url && url.trim() !== '' && url.trim() !== '#') {
-            badge.textContent = 'OUT NOW';
-            badge.classList.remove('bg-duck-yellow/15', 'border-duck-gold/75', 'text-duck-yellow');
-            badge.classList.add('bg-emerald-500/20', 'border-emerald-400', 'text-emerald-300');
-            btn.dataset.liveUrl = url.trim();
-          } else {
-            badge.textContent = 'COMING SOON';
-            badge.classList.add('bg-duck-yellow/15', 'border-duck-gold/75', 'text-duck-yellow');
-            badge.classList.remove('bg-emerald-500/20', 'border-emerald-400', 'text-emerald-300');
-            delete btn.dataset.liveUrl;
-          }
+        const stores = { 'Steam': cfg.steam, 'App Store': cfg.appStore, 'Google Play': cfg.googlePlay };
+        document.querySelectorAll('.store-btn').forEach((btn) => {
+          const { platform, kind } = btn.dataset;
+          const url = ((stores[platform] || {})[kind] || '').trim();
+          const isDemo = kind === 'demo';
+          btn.textContent = url ? (isDemo ? 'Play the free demo' : 'Get the full game')
+                                : (isDemo ? 'Free demo coming soon' : 'Full game coming soon');
+          btn.setAttribute('aria-label', platform + ': ' + btn.textContent);
+          btn.classList.toggle('live', Boolean(url));
+          btn.addEventListener('click', () => {
+            if (url) window.open(url, '_blank', 'noopener,noreferrer');
+            else showToast(platform, (isDemo ? 'Free demo' : 'Full game') + ' coming soon! Follow on socials for launch alerts');
+          });
         });
       }
-
-      document.querySelectorAll('.store-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          const liveUrl = card.dataset.liveUrl;
-          const platform = card.dataset.platform || 'Store';
-          if (liveUrl) {
-            window.open(liveUrl, '_blank', 'noopener,noreferrer');
-          } else {
-            showToast(platform, 'Coming soon! Follow on socials for launch alerts');
-          }
-        });
-      });
 
       applyLinks(LINKS_CONFIG);
     })();
